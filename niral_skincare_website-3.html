@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Niral Skincare - Clean, science-backed skincare clinic in Powai, Mumbai. Dermatologist-led treatments, facials, and personalised skin consultations.">
+    <meta property="og:title" content="Niral Skincare - Dermatologist-Led Skin Clinic, Powai">
+    <meta property="og:description" content="Clean skincare rooted in science. Personalised consultations, clinical treatments, and honest results in Powai, Mumbai.">
+    <meta property="og:type" content="website">
+    <title>Niral Skincare - Dermatologist-Led Skin Clinic, Powai, Mumbai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --deep: #1A1A2E;
+            --surface: #F0F4F8;
+            --card: #FFFFFF;
+            --teal: #2A9D8F;
+            --teal-light: #E6F5F3;
+            --coral: #E07A5F;
+            --lavender: #7B6FA6;
+            --text: #1A1A2E;
+            --text-light: #6B7280;
+            --border: rgba(26, 26, 46, 0.08);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--surface);
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        ::selection {
+            background: var(--teal);
+            color: white;
+        }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1),
+                transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 50;
+            background: rgba(240, 244, 248, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--deep);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 300ms;
+        }
+
+        .nav-links a:hover { color: var(--deep); }
+
+        .nav-cta {
+            font-size: 13px;
+            padding: 10px 24px;
+            background: var(--teal);
+            color: white;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: opacity 300ms;
+        }
+
+        .nav-cta:hover { opacity: 0.88; }
+
+        @media (min-width: 640px) {
+            .nav-links { display: flex; }
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 24px 60px;
+        }
+
+        .hero-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--teal);
+            background: var(--teal-light);
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 6.5vw, 72px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--deep);
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--teal);
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 520px;
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 14px 28px;
+            background: var(--teal);
+            color: white;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: opacity 300ms;
+        }
+
+        .btn-primary:hover { opacity: 0.88; }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 999px;
+            text-decoration: none;
+            transition: background 300ms, border-color 300ms;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--card);
+            border-color: rgba(26, 26, 46, 0.15);
+        }
+
+        /* Section */
+        .section {
+            padding: 100px 24px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--teal);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 44px);
+            color: var(--deep);
+            margin-bottom: 48px;
+            letter-spacing: -0.01em;
+        }
+
+        .text-center { text-align: center; }
+
+        /* Treatments */
+        .treatments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .treatments-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 900px) {
+            .treatments-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .treatment-card {
+            padding: 32px 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--card);
+            transition: box-shadow 400ms, transform 400ms;
+        }
+
+        .treatment-card:hover {
+            box-shadow: 0 12px 36px rgba(26, 26, 46, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .treatment-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .treatment-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--deep);
+            margin-bottom: 10px;
+        }
+
+        .treatment-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .treatment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .treatment-duration {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .treatment-price {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--teal);
+        }
+
+        /* Process */
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 900px) {
+            .process-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .process-step {
+            padding: 28px 24px;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .process-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            background: var(--teal);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .process-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--deep);
+            margin-bottom: 8px;
+        }
+
+        .process-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* About */
+        .about-content {
+            max-width: 600px;
+        }
+
+        .about-text {
+            color: var(--text-light);
+            line-height: 1.9;
+        }
+
+        .about-text p + p { margin-top: 20px; }
+
+        /* Contact */
+        .contact-section {
+            padding: 100px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: clamp(28px, 5vw, 48px);
+            color: var(--deep);
+            margin-bottom: 16px;
+        }
+
+        .contact-desc {
+            color: var(--text-light);
+            max-width: 440px;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .info-block { margin-bottom: 24px; }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .info-value a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 300ms;
+        }
+
+        .info-value a:hover { color: var(--teal); }
+
+        /* Footer */
+        footer {
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .footer-inner p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        @media (min-width: 640px) {
+            .footer-inner { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Niral</a>
+            <div class="nav-links">
+                <a href="#treatments">Treatments</a>
+                <a href="#process">How It Works</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="nav-cta">Book Consultation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="reveal">
+                <span class="hero-label">Powai, Mumbai</span>
+            </div>
+            <div class="reveal" style="transition-delay: 100ms">
+                <h1 class="hero-title">
+                    Skin that feels<br>
+                    like <em>yours</em> again.
+                </h1>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms">
+                <p class="hero-desc">
+                    Dermatologist-led skincare clinic in Powai. Personalised
+                    consultations, clinical-grade treatments, and honest
+                    results you can see.
+                </p>
+            </div>
+            <div class="reveal" style="transition-delay: 300ms">
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary">Book a Consultation</a>
+                    <a href="#treatments" class="btn-outline">View Treatments</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments -->
+    <section id="treatments" class="section">
+        <div class="reveal">
+            <p class="section-label">What We Offer</p>
+            <h2 class="section-title">Treatments</h2>
+        </div>
+        <div class="treatments-grid">
+            <div class="reveal">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: var(--teal-light);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3 class="treatment-name">Skin Consultation</h3>
+                    <p class="treatment-desc">
+                        In-depth skin analysis with a dermatologist. Personalised
+                        routine and treatment plan built around your skin type.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">30 min</span>
+                        <span class="treatment-price">&#8377;1,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 80ms">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: rgba(224, 122, 95, 0.1);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </div>
+                    <h3 class="treatment-name">HydraFacial</h3>
+                    <p class="treatment-desc">
+                        Deep cleanse, exfoliation, extraction, and hydration in one
+                        session. Immediate glow, zero downtime.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">45 min</span>
+                        <span class="treatment-price">&#8377;4,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 160ms">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: rgba(123, 111, 166, 0.1);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B6FA6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                    </div>
+                    <h3 class="treatment-name">Chemical Peel</h3>
+                    <p class="treatment-desc">
+                        Medical-grade peels for pigmentation, acne scars, and uneven
+                        texture. Customised strength per skin type.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">30 min</span>
+                        <span class="treatment-price">&#8377;3,500</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: var(--teal-light);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 class="treatment-name">Laser Treatment</h3>
+                    <p class="treatment-desc">
+                        Targeted laser therapy for hair removal, pigmentation,
+                        and skin tightening. FDA-approved equipment only.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">20-60 min</span>
+                        <span class="treatment-price">&#8377;6,000+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 80ms">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: rgba(224, 122, 95, 0.1);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                    </div>
+                    <h3 class="treatment-name">Microneedling</h3>
+                    <p class="treatment-desc">
+                        Collagen-induction therapy for scars, fine lines, and open
+                        pores. Results build over 3-4 sessions.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">45 min</span>
+                        <span class="treatment-price">&#8377;5,000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 160ms">
+                <div class="treatment-card">
+                    <div class="treatment-icon" style="background: rgba(123, 111, 166, 0.1);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B6FA6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="treatment-name">Acne Management</h3>
+                    <p class="treatment-desc">
+                        Multi-step programme combining clinical treatments,
+                        medication, and lifestyle guidance for lasting results.
+                    </p>
+                    <div class="treatment-meta">
+                        <span class="treatment-duration">Programme</span>
+                        <span class="treatment-price">&#8377;8,000+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="section" style="padding-top: 0">
+        <div class="reveal text-center">
+            <p class="section-label">How It Works</p>
+            <h2 class="section-title">Four simple steps</h2>
+        </div>
+        <div class="process-grid">
+            <div class="reveal">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <div class="process-name">Book</div>
+                    <p class="process-desc">Schedule a consultation online or call us. Same-week availability.</p>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 80ms">
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <div class="process-name">Assess</div>
+                    <p class="process-desc">30-minute skin analysis with a dermatologist. No upselling, just honesty.</p>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 160ms">
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <div class="process-name">Treat</div>
+                    <p class="process-desc">Receive your personalised treatment plan. We explain every step before starting.</p>
+                </div>
+            </div>
+            <div class="reveal" style="transition-delay: 240ms">
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <div class="process-name">Follow Up</div>
+                    <p class="process-desc">Complimentary check-in after 2 weeks. We track progress and adjust if needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section" style="padding-top: 0">
+        <div class="reveal">
+            <div class="about-content">
+                <p class="section-label">About Niral</p>
+                <h2 class="section-title">Clean skincare, clear answers</h2>
+                <div class="about-text">
+                    <p>
+                        Niral was started by Dr. Meera Iyer, a Powai-based
+                        dermatologist who was tired of seeing patients over-treated
+                        and under-informed. The clinic runs on one principle: tell
+                        people what they actually need, not what makes the most money.
+                    </p>
+                    <p>
+                        We use clinical-grade products and FDA-approved devices. Every
+                        treatment is performed or supervised by a qualified dermatologist.
+                        No technicians running lasers alone. No pressure to buy packages.
+                        Just good skin care.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="contact-inner">
+            <div class="reveal">
+                <p class="section-label">Get Started</p>
+                <h2 class="contact-title">Ready to book?</h2>
+                <p class="contact-desc">
+                    First consultation includes a full skin analysis. No commitment,
+                    no packages, no pressure.
+                </p>
+            </div>
+            <div class="contact-grid">
+                <div class="reveal" style="transition-delay: 100ms">
+                    <div style="margin-bottom: 32px;">
+                        <a href="#" class="btn-primary">Book Online</a>
+                    </div>
+                    <div class="info-block">
+                        <p class="info-label">Address</p>
+                        <p class="info-value">
+                            301, Raheja Classique<br>
+                            Hiranandani Gardens, Powai<br>
+                            Mumbai 400076
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms">
+                    <div class="info-block">
+                        <p class="info-label">Clinic Hours</p>
+                        <p class="info-value">
+                            Mon - Sat: 10:00 AM - 7:00 PM<br>
+                            Sunday: By Appointment Only
+                        </p>
+                    </div>
+                    <div class="info-block">
+                        <p class="info-label">Contact</p>
+                        <p class="info-value">
+                            <a href="tel:+912225700190">+91 22 2570 0190</a><br>
+                            <a href="mailto:care@niralskin.in">care@niralskin.in</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <p>Niral Skincare</p>
+            <p>Powai, Mumbai</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
